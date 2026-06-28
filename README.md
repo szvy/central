@@ -43,4 +43,4 @@ this website is registered under the [MIT license](LICENSE), read it if you want
 
 ## discord
 
-join if you want idk, [discord.gg/szvy](https://discord.gg/szvy)
+join if you want idk, [discord.gg/unblockings](https://discord.gg/unblockings)
