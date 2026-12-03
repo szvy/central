@@ -50,6 +50,11 @@
     "alt": "alien hominid"
   },
   {
+    "url": "/gsrc/bfdia5b/index.html",
+    "img": "/assets/bfdia5b.png",
+    "alt": "backrooms"
+  },
+  {
     "url": "/gsrc/backrooms/index.html",
     "img": "/assets/backroom.png",
     "alt": "backrooms"
@@ -130,6 +135,16 @@
     "alt": "buckshot roulette"
   },
   {
+    "url": "/gxmez/09.html",
+    "img": "/assets/09.jpg",
+    "alt": "class of 09"
+  },
+  {
+    "url": "/gxmez/09ru.html",
+    "img": "/assets/09ru.jpg",
+    "alt": "class of 09 the re up"
+  },
+  {
     "url": "/gsrc/celeste/index.html",
     "img": "/assets/celeste.png",
     "alt": "celeste"
@@ -178,6 +193,11 @@
     "url": "/gsrc/cuttherope/index.html",
     "img": "/assets/ctr.png",
     "alt": "cut the rope"
+  },
+    {
+    "url": "/gxmez/ddlc.html",
+    "img": "/assets/ddlc.jpg",
+    "alt": "doki doki literature club"
   },
   {
     "url": "/emulatorjs/dk64/index.html",
@@ -503,6 +523,11 @@
     "url": "/emulatorjs/nsmb/index.html",
     "img": "/assets/nsmb.png",
     "alt": "new super mario bros"
+  },
+  {
+    "url": "/gxmez/nso.html",
+    "img": "/assets/nso.png",
+    "alt": "needy streamer overload"
   },
   {
     "url": "/emulatorjs/oczelda/index.html",

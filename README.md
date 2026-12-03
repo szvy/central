@@ -32,6 +32,7 @@ this repo is made in nodejs, which means you can only host this on a few platfor
 ## credits
 
 * [szvy](https://github.com/szvy) - the goated developer
+* [qatual](https://github.com/qatual) - awesome sauce other developer
 * [frogiee1](https://frogiee.one) - d1 helper of the site
 * [ultraviolet](https://github.com/titaniumnetwork-dev/Ultraviolet) - the entire proxy backend
 * [3kh0](https://github.com/3kh0) - a lot of game files
