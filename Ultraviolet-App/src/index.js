@@ -1,19 +1,15 @@
-import { createBareServer } from "@tomphttp/bare-server-node";
+import { dynamo } from "dynamo-proxy";
 import express from "express";
 import { createServer } from "node:http";
 import { publicPath } from "ultraviolet-static";
-import { uvPath } from "@titaniumnetwork-dev/ultraviolet";
 import { join } from "node:path";
 import { hostname } from "node:os";
 
-const bare = createBareServer("/bare/");
+const dy = dynamo();
 const app = express();
 
 // Load our publicPath first and prioritize it over 
 app.use(express.static(publicPath));
-// Load vendor files last.
-// The vendor's config.js won't conflict with our config.js inside the publicPath directory.
-app.use("/szvy/", express.static(uvPath));
 
 // Error for everything else
 app.use((req, res) => {
@@ -24,19 +20,15 @@ app.use((req, res) => {
 const server = createServer();
 
 server.on("request", (req, res) => {
-  if (bare.shouldRoute(req)) {
-    bare.routeRequest(req, res);
-  } else {
-    app(req, res);
+  if (dy.handle(req, res)) {
+    return;
   }
+
+  app(req, res);
 });
 
 server.on("upgrade", (req, socket, head) => {
-  if (bare.shouldRoute(req)) {
-    bare.routeUpgrade(req, socket, head);
-  } else {
-    socket.end();
-  }
+  if (!dy.upgrade(req, socket, head)) socket.destroy();
 });
 
 let port = parseInt(process.env.PORT || "");
@@ -65,7 +57,6 @@ process.on("SIGTERM", shutdown);
 function shutdown() {
   console.log("SIGTERM signal received: closing HTTP server");
   server.close();
-  bare.close();
   process.exit(0);
 }
 

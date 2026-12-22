@@ -97,19 +97,19 @@
         <input id="uv-address" type="text" placeholder="Search freely with Szvy Central..." class="form__input" autocomplete="off">
          <p class="smallahhtext">Quick Links</p>
          <div class="quicklink-container" id="quicklink-container">
-            <a class="quicklink-button" href="/math.html?u=/szvy/szvy/hvtrs8%2F-dwcidwcigm.aoo">
+            <a class="quicklink-button" href="/math.html?u=https%3A%2F%2Fduckduckgo.com">
                <img src="/assets/duckduckgo.webp" alt="DuckDuckGo">
                <p>DuckDuckGo</p>
             </a>
-            <a class="quicklink-button" href="/math.html?u=/szvy/szvy/hvtrs8%2F-ecs%7Bfwn%2Cge">
+            <a class="quicklink-button" href="/math.html?u=https%3A%2F%2Feasyfun.gg">
                <img src="/assets/easyfun.webp" alt="EasyFun">
                <p>EasyFun</p>
             </a>
-            <a class="quicklink-button" href="/math.html?u=/szvy/szvy/hvtrs8%2F-pna%7B.eedopcgnmw%2Ccmm-mcln%2F">
+            <a class="quicklink-button" href="/math.html?u=https%3A%2F%2Fplay.geforcenow.com%2Fmall%2F">
                 <img src="/assets/geforce.webp" alt="Geforce Now">
                 <p>Geforce Now</p>
              </a>
-            <a class="quicklink-button" href="/math.html?u=/szvy/szvy/hvtr%3A-%2Fviitmk%2Ccmm">
+            <a class="quicklink-button" href="/math.html?u=http%3A%2F%2Ftiktok.com">
                <img src="/assets/tiktok.webp" alt="Tiktok">
                <p>Tiktok</p>
             </a>
@@ -122,8 +122,8 @@
             <p id="uv-error"></p>
             <pre id="uv-error-code"></pre>
          </div>
-         <script src="/szvy/bundle.js" defer></script>
-         <script src="/szvy/config.js?cdn" defer></script>
+         <script src="/dynamo/host.js"></script>
+         <script src="/dynamo-shim.js"></script>
          <script>
             document.addEventListener("DOMContentLoaded", async function () {
               console.log(`
@@ -140,7 +140,7 @@
           
               if ('serviceWorker' in navigator) {
                 try {
-                  await navigator.serviceWorker.register("/szvy/sw.js", { scope: "/szvy/" });
+                  await dy.ready;
                 } catch (error) {
                   console.error("sw couldnt register:", error);
                 }
@@ -157,8 +157,7 @@
                 } else if (!(url.startsWith("https://") || url.startsWith("http://"))) {
                   url = "http://" + url;
                 }
-                const encodedUrl = __uv$config.prefix + __uv$config.encodeUrl(url);
-                window.location.href = "math.html?u=" + (encodedUrl);
+                window.location.href = "math.html?u=" + encodeURIComponent(url);
               });
           
               loadCustomLinks();
