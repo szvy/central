@@ -3,7 +3,14 @@ var tabs = [];
 
       function openTab(url) {
         var iframe = document.createElement("iframe");
-        iframe.src = url;
+        if (/^https?:/.test(url)) {
+           url = dy.encode(url);
+           dy.ready.then(function () {
+             iframe.src = url;
+            }); 
+          } else {
+            iframe.src = url
+          }
         iframe.onload = function () {
           updateTabTitle(tabs[tabs.length - 1]);
           fetchFavicon(url).then(function (iconUrl) {
@@ -176,10 +183,7 @@ var tabs = [];
                 url = "http://" + url;
               }
 
-              window.navigator.serviceWorker
-                .register("/szvy/sw.js", {
-                  scope: __uv$config.prefix,
-                })
+              dy.ready
                 .then(() => {
                   activeTab.iframe.src =
                     __uv$config.prefix + __uv$config.encodeUrl(url);
@@ -202,10 +206,7 @@ var tabs = [];
             } else {
               var searchUrl =
                 "https://duckduckgo.com/?q=" + encodeURIComponent(url);
-              window.navigator.serviceWorker
-                .register("/szvy/sw.js", {
-                  scope: __uv$config.prefix,
-                })
+              dy.ready
                 .then(() => {
                   activeTab.iframe.src =
                     __uv$config.prefix + __uv$config.encodeUrl(searchUrl);

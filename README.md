@@ -34,7 +34,8 @@ this repo is made in nodejs, which means you can only host this on a few platfor
 * [szvy](https://github.com/szvy) - the goated developer
 * [qatual](https://github.com/qatual) - awesome sauce other developer
 * [frogiee1](https://frogiee.one) - d1 helper of the site
-* [ultraviolet](https://github.com/titaniumnetwork-dev/Ultraviolet) - the entire proxy backend
+* [ultraviolet](https://github.com/titaniumnetwork-dev/Ultraviolet) - the entire (original) proxy backend
+- [dynamo](https://github.com/astrine-works/dynamo) - ultraviolet replacement
 * [3kh0](https://github.com/3kh0) - a lot of game files
 * [selenite](https://gitlab.com/skysthelimit.dev/selenite) - a lot more game files
 * [red not sus](https://ch3n.cc) - iframe page
